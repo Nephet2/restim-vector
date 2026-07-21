@@ -1,0 +1,7 @@
+actions: 4538
+duration_s: 235.979
+average_actions_per_s: 19.226
+median_interval_ms: 40.0
+p90_interval_ms: 100.0
+max_slope_pct_per_s: 2400.0
+segments_over_100_pct_per_s: 396 / 4537

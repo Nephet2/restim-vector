@@ -1,0 +1,9 @@
+aiohttp==3.13.3
+aiosignal==1.4.0
+attrs==26.1.0
+frozenlist==1.8.0
+idna==3.17
+multidict==6.7.1
+propcache==0.5.2
+websockets==16.0
+yarl==1.24.2
