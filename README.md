@@ -81,6 +81,12 @@ Steps:
 
 See [Quick Start](docs/QUICK_START.md) and [Troubleshooting](docs/TROUBLESHOOTING.md).
 
+### Enabling Gwendolyn voice
+
+Vector and Darling can be used without an OpenAI account. Gwendolyn typed AI, push-to-talk transcription and live voice require a separately billed OpenAI API key.
+
+Read **[Gwendolyn Voice and OpenAI API Setup](docs/GWENDOLYN_SETUP.md)** before attempting to connect live voice. Never commit an API key to this repository.
+
 ## Network defaults
 
 - MFP/Buttplug input: `ws://127.0.0.1:12345`
@@ -117,6 +123,7 @@ Please read [Community Review Guide](docs/COMMUNITY_REVIEW_GUIDE.md). Reproducib
 - [Community Review Guide](docs/COMMUNITY_REVIEW_GUIDE.md)
 - [Known Limitations](docs/KNOWN_LIMITATIONS.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Gwendolyn Voice and OpenAI API Setup](docs/GWENDOLYN_SETUP.md)
 - [GitHub Upload Guide](docs/GITHUB_UPLOAD_GUIDE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Acknowledgements](ACKNOWLEDGEMENTS.md)
