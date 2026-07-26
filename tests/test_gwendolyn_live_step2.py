@@ -15,10 +15,10 @@ def test_manual_texture_scenes_are_collapsible_and_closed_by_default():
     assert '<details class="texture-strip" open' not in page
 
 
-def test_live_auto_execute_defaults_off():
+def test_live_auto_execute_defaults_on():
     page = app.GWENDOLYN_LIVE_HTML
     assert 'id="autoExecute" type="checkbox"' in page
-    assert 'id="autoExecute" type="checkbox" checked' not in page
+    assert 'id="autoExecute" type="checkbox" checked' in page
 
 
 def test_live_auto_execute_uses_existing_bounded_endpoint():

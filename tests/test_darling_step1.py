@@ -66,7 +66,8 @@ def test_darling_page_is_separate_and_offline():
     assert "Vector link checking" in page
 
 
-def test_vector_has_darling_navigation_only():
+def test_vector_consolidates_darling_generator_without_navigation_tab():
     page = app.CONTROL_PANEL_HTML
-    assert 'href="/darling"' in page
+    assert 'href="/darling"' not in page
+    assert 'id="darlingCompact"' in page
     assert "/api/darling/start/sweep" not in page

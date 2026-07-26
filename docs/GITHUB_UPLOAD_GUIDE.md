@@ -1,46 +1,47 @@
-# GitHub Upload Guide for the Project Owner
+# GitHub upload guide for v0.9.0-beta.1
 
-This package is arranged so it can become a GitHub repository without moving files around.
+## A. Update the repository source
 
-## Simplest browser method
+1. Open the existing GitHub repository.
+2. If the previous public repository is disposable, upload the contents of the `Gwendolyn-v0.9.0-beta.1` source folder to the repository root, preserving `.github`, `src`, `tests` and `docs`.
+3. Prefer GitHub Desktop or command-line Git for a whole-project update; browser upload is suitable only for a modest number of files.
+4. Commit with the message:
 
-1. Sign in to GitHub.
-2. Select **New repository**.
-3. Suggested repository name: `restim-vector`.
-4. Add a short description such as: `Experimental local bridge and bounded conversational control system for ReStim.`
-5. Choose Public or Private.
-6. Do **not** initialise with a README, licence or `.gitignore`; they are already included.
-7. Create the repository.
-8. On the empty repository page, choose **uploading an existing file**.
-9. Open this extracted project folder in Windows Explorer.
-10. Select the project contents, not the outer containing folder, and drag them onto the GitHub upload page.
-11. Use commit message: `Publish Step 12A community review snapshot`.
-12. Commit the files.
+   `Release Gwendolyn v0.9.0-beta.1 public beta`
 
-GitHub's browser upload has practical file-count and size limits. If it refuses the complete tree, use GitHub Desktop instead.
+5. Push to the default branch.
+6. Open the Actions tab and confirm the Test workflow passes.
 
-## GitHub Desktop method
+## B. Create the GitHub release
 
-1. Install GitHub Desktop from GitHub's official site.
-2. Sign in.
-3. Choose **File → Add local repository**.
-4. Select the extracted project folder.
-5. If prompted, choose **create a repository here**.
-6. Set the name to `restim-vector` and retain the existing files.
-7. Commit with: `Publish Step 12A community review snapshot`.
-8. Choose **Publish repository**.
-9. Confirm whether the repository should be public or private.
+1. Open the repository’s **Releases** page.
+2. Select **Draft a new release**.
+3. Choose **Create new tag** and enter:
 
-## Before announcing it
+   `v0.9.0-beta.1`
 
-- verify the repository opens with this README;
-- confirm no personal paths, logs or private files are present;
-- run `run_tests.bat` once from the uploaded snapshot;
-- create a GitHub Release tagged `step12a-community-review`;
-- attach the source ZIP and its SHA-256 file;
-- paste `COMMUNITY_ANNOUNCEMENT.md` into the release description or community post;
-- enable Issues for structured feedback.
+4. Release title:
 
-## Suggested first release title
+   `Gwendolyn v0.9.0-beta.1 — Windows Public Beta`
 
-`Step 12A — Community Review Snapshot`
+5. Paste the contents of `RELEASE_NOTES_v0.9.0-beta.1.md` into the release description.
+6. Mark the release as **pre-release**.
+7. Attach:
+
+   - `Gwendolyn-v0.9.0-beta.1-Windows-Source.zip`
+   - `Gwendolyn-v0.9.0-beta.1-Windows-Source.zip.sha256.txt`
+
+8. Save as a draft first. Download the attached ZIP once and verify it opens.
+9. Publish the release.
+
+## C. Suggested repository settings
+
+- Enable Issues.
+- Enable Discussions if you want informal design and compatibility conversation.
+- Keep the supplied issue templates.
+- Add repository topics such as `restim`, `tcode`, `haptics`, `howl`, `funscript`, `windows`, and `local-first` where appropriate.
+- Add a brief repository description: `Local Windows session conductor for Vector, ReStim, Howl and supported sources.`
+
+## D. ReStim Discord announcement
+
+After the release is published, replace `<release link>` in `COMMUNITY_ANNOUNCEMENT_v0.9.0-beta.1.md` with the GitHub release URL and post it with one or two screenshots.

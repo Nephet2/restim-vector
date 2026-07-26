@@ -1,134 +1,92 @@
-# ReStim Vector — Community Review Snapshot (Step 12A)
+# Gwendolyn v0.9.0 Beta
 
-ReStim Vector is an experimental, local-first control system that turns a single linear motion source into bounded multi-axis T-Code for ReStim. The current snapshot also includes:
+Gwendolyn is an experimental, local-first Windows session conductor for ReStim Vector, Script Hub, MultiFunPlayer, Howl, funscripts and HWL files.
 
-- **Darling** — deterministic real-time motion generation;
-- **Gwendolyn** — conversational interpretation through a narrow bounded action contract;
-- **Vector** — multi-axis transformation, output limits and downstream safety authority.
+It provides one interface for choosing a source, applying bounded adjustments, preserving session clocks, moving between compatible sources and returning safely to the previous score. Gwendolyn can interpret typed or spoken requests through explicit capability contracts; local limits and Hard Neutral remain authoritative.
 
-This repository is a frozen community-review snapshot of the known-good **Step 12A** integration. It is not a medical device and is not presented as production-ready software.
+> **Public beta:** The commissioned paths work on the original development setup, but independent hardware and software configurations are not yet broadly validated. Begin with downstream output neutral or disconnected.
 
-![Gwendolyn Live coordinating bounded actions](docs/images/gwendolyn-live-step12a.png)
+## Highlights
 
-## Why share it now?
+- Embedded Welcome and Quick Start page.
+- Script Hub, MFP and Darling input routes for Vector.
+- ReStim T-Code output with bounded per-axis scaling.
+- Howl activities, funscript playback and indexed HWL files.
+- Authoritative media-clock alignment and verified stop/resume re-synchronisation.
+- Seamless source handover and source-aware Return to score.
+- Gwendolyn delegated actions through explicit permissions and capability contracts.
+- Local-first configuration, session state and commissioning logs.
+- Latched Hard Neutral and explicit safe Resume.
 
-The core architecture is working end to end:
+## Supported commissioned routes
 
-```text
-Conversation
-    ↓
-Gwendolyn — interprets intent and proposes named bounded actions
-    ↓
-Darling — generates deterministic, physically limited motion
-    ↓
-Vector — maps motion into bounded ReStim texture and output
-    ↓
-ReStim / FOCStim
-```
+- Script Hub → Vector → ReStim
+- MultiFunPlayer → Vector → ReStim
+- Darling → Vector → ReStim
+- Howl onboard activities
+- Vector funscript → Howl
+- Indexed HWL → Howl
+- Source changes and Return to score across funscript, HWL and Howl activities
+- MPC-HC authoritative session clock where configured
 
-Community review is particularly welcome on installation, hardware compatibility, interface clarity, terminology, safety behaviour and reproducible edge cases.
-
-## Current capabilities
-
-### Vector
-
-- accepts MFP L0 or Darling T0 as exclusive input sources;
-- generates L0, L1, V0, C0, P0, P1 and P3;
-- provides per-axis enable and bounded scaling controls;
-- includes latched Hard Neutral, explicit Resume and safe shutdown;
-- binds its browser and WebSocket services to localhost by default.
-
-### Darling
-
-- Hold, Sweep, Sine and acceleration-limited Triangle motion;
-- continuous tempo and intensity targets with smooth ramps;
-- Full, Base, More Base, Top and More Top positional focus;
-- governed position handoffs that preserve tempo and intensity;
-- motion-linked volume equalisation;
-- controlled stop distinct from Vector Hard Neutral.
-
-### Gwendolyn
-
-- conversational control through named local actions rather than raw T-Code;
-- automatic execution of clear proposals when enabled;
-- one- or two-action ordered requests;
-- rejection of conflicting, duplicate or over-complex requests;
-- independent local enforcement by Darling and Vector.
-
-## Safety model
-
-The AI layer does not generate raw motion or bypass local limits. Darling and Vector execute only recognised actions and remain responsible for ramps, feasibility, output bounds and stopping behaviour. Vector Hard Neutral is local, deterministic and authoritative.
-
-Read [Safety](docs/SAFETY.md) before connected use. Begin with stimulation hardware disconnected or output reduced, and keep the physical intensity control accessible.
+See [Supported configurations](docs/SUPPORTED_CONFIGURATIONS.md) for boundaries and experimental areas.
 
 ## Install from source on Windows
 
 Requirements:
 
-- Windows 10 or 11;
-- Python 3.10–3.14;
-- ReStim;
-- MultiFunPlayer for MFP input, where used.
+- Windows 10 or 11
+- Python 3.10–3.14
+- ReStim for Vector output
+- Optional: MultiFunPlayer, MPC-HC and/or Howl depending on your route
 
 Steps:
 
-1. Extract the ZIP into its own folder.
+1. Download and extract the release ZIP into its own folder.
 2. Run `install_source.bat`.
-3. Start ReStim.
-4. Run `run_restim_vector.bat`.
-5. Open `http://127.0.0.1:8765` if the browser does not open automatically.
-6. Test first with downstream output neutral or disconnected.
+3. Run `run_restim_vector.bat`.
+4. Follow the embedded Welcome page.
+5. Test first with downstream hardware disconnected or at neutral output.
 
-See [Quick Start](docs/QUICK_START.md) and [Troubleshooting](docs/TROUBLESHOOTING.md).
+Detailed guidance:
 
-### Enabling Gwendolyn voice
-
-Vector and Darling can be used without an OpenAI account. Gwendolyn typed AI, push-to-talk transcription and live voice require a separately billed OpenAI API key.
-
-Read **[Gwendolyn Voice and OpenAI API Setup](docs/GWENDOLYN_SETUP.md)** before attempting to connect live voice. Never commit an API key to this repository.
-
-## Network defaults
-
-- MFP/Buttplug input: `ws://127.0.0.1:12345`
-- ReStim T-Code output: `ws://127.0.0.1:12346/tcode`
-- Operator interface: `http://127.0.0.1:8765`
-
-## Verification status
-
-At the Step 12A freeze:
-
-- 239 automated tests passed;
-- Python compilation passed;
-- Vector, Darling, Gwendolyn fallback and Gwendolyn Live JavaScript syntax checks passed;
-- the integrated flow was tested locally with Gwendolyn, Darling, Vector, ReStim and FOCStim.
-
-This does not imply broad hardware compatibility. Independent testing is one purpose of this review snapshot.
-
-## Giving useful feedback
-
-Please read [Community Review Guide](docs/COMMUNITY_REVIEW_GUIDE.md). Reproducible reports are far more useful than “it broke,” charming though that ancient diagnostic may be.
-
-## Project status
-
-- **Frozen baseline:** Step 12A
-- **Review focus:** stability, usability, safety boundaries and compatibility
-- **Not yet included:** Stagecraft and Conductor
-- **Planned direction:** Stagecraft authors experience structure; Conductor coordinates live execution without weakening the existing local action contracts.
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
 - [Quick Start](docs/QUICK_START.md)
 - [Safety](docs/SAFETY.md)
-- [Community Review Guide](docs/COMMUNITY_REVIEW_GUIDE.md)
-- [Known Limitations](docs/KNOWN_LIMITATIONS.md)
+- [Gwendolyn setup](docs/GWENDOLYN_SETUP.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Gwendolyn Voice and OpenAI API Setup](docs/GWENDOLYN_SETUP.md)
-- [GitHub Upload Guide](docs/GITHUB_UPLOAD_GUIDE.md)
+- [What you can ask Gwendolyn](docs/GWENDOLYN_ACTIVITY_GUIDE.md)
+
+## Gwendolyn voice and AI
+
+Vector and Howl controls can be used manually without an OpenAI account. Typed AI interpretation, transcription and live voice require a separately billed OpenAI API key. The key is supplied locally to the running process and must never be committed to the repository.
+
+## Safety model
+
+Gwendolyn does not bypass local limits or generate unrestricted raw output. Named actions are executed by local deterministic code. Operator ranges, ReStim calibration, downstream hardware controls and Hard Neutral remain authoritative.
+
+Read [Safety](docs/SAFETY.md) before connected use.
+
+## Privacy
+
+The application is designed to run locally. Configuration, indexes, logs and session data remain on the user’s machine unless the user deliberately shares them. AI voice or transcription features may transmit relevant conversation content to the configured API provider.
+
+See [Privacy](docs/PRIVACY.md).
+
+## Reporting problems
+
+Please use the supplied GitHub issue templates. Include exact reproduction steps and configuration details, but remove personal paths, API keys and intimate session information before attaching logs.
+
+- [Community review guide](docs/COMMUNITY_REVIEW_GUIDE.md)
+- [Known limitations](docs/KNOWN_LIMITATIONS.md)
 - [Contributing](CONTRIBUTING.md)
-- [Acknowledgements](ACKNOWLEDGEMENTS.md)
-- [Third-party notices](THIRD_PARTY_NOTICES.txt)
+- [Security](SECURITY.md)
+
+## Release status
+
+- Version: `v0.9.0-beta.1`
+- Status: open community beta
+- Automated suite: 579 tests at the Step 18C1.1 baseline before public-release sanitisation; the public candidate is revalidated before packaging.
 
 ## Licence
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).

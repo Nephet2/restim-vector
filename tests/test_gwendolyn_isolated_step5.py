@@ -45,11 +45,11 @@ def test_repeating_same_volume_action_deepens():
     assert app.apply_volume_window_action(state, "volume_up") == (50, 90)
 
 
-def test_switching_volume_action_restarts_from_baseline():
+def test_switching_volume_action_uses_current_live_window():
     state = prepared_state(40, 80)
     app.apply_volume_window_action(state, "volume_up")
     app.apply_volume_window_action(state, "volume_down")
-    assert app._volume_pair(state) == (35, 75)
+    assert app._volume_pair(state) == (40, 80)
 
 
 def test_ai_schema_contains_four_volume_actions():

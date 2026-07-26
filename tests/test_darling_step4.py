@@ -16,9 +16,9 @@ def make_server():
     return server, state, darling
 
 
-def test_input_defaults_to_mfp_and_dry_run():
+def test_input_defaults_to_script_hub_and_dry_run():
     state = app.ControlState()
-    assert state.input_source == "mfp"
+    assert state.input_source == "native"
     assert state.darling_output_mode == "dry_run"
     assert state.darling_selected is False
 

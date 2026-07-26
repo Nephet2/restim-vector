@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "format_name": "ReStim Vector Session Definition",
+  "name": "Texture Recognition Trial",
+  "description": "A guided comparison of distinct textures while holding overall intensity broadly steady.",
+  "media_path": "",
+  "funscript_path": "",
+  "companion_profile": "Warm Encourager",
+  "opening_line": "Hello. I’m looking forward to exploring a few different textures with you today. Let me know when you’re ready to begin.",
+  "theme": "Texture exploration",
+  "objective": "Explore and identify contrasting textures without deliberately escalating overall intensity.",
+  "preferred_source": "MFP",
+  "fallback_source": "Darling",
+  "initial_movement": "Full Sweep",
+  "initial_texture": "Baseline",
+  "initial_direction": "Forward",
+  "volume_min": 20,
+  "volume_max": 80,
+  "auto_execute": false,
+  "allowed_actions": ["movement", "texture", "direction", "volume", "timed_texture_improvisation", "stop"],
+  "phases": [
+    {"name": "establish", "duration_seconds": 60, "intention": "Settle into a stable baseline."},
+    {"name": "explore", "duration_seconds": 180, "intention": "Introduce varied textures without deliberately increasing intensity."},
+    {"name": "resolve", "duration_seconds": 60, "intention": "Return smoothly to baseline and soften."}
+  ],
+  "closing_stop_output": true,
+  "closing_line": "Thank you. That was lovely.",
+  "heart_rate_observational": true,
+  "notes": "Example only. Local calibration and safety limits always override this definition.",
+  "stagecraft_profile": null
+}

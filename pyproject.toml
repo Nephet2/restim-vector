@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "restim-vector"
-version = "0.1.0rc1+rc1d"
-description = "Live multi-axis bridge from MultiFunPlayer L0 to ReStim T-Code"
+version = "0.9.0b1"
+description = "Local Windows session conductor for Vector, ReStim, Howl and supported sources"
 readme = "README.md"
 requires-python = ">=3.10,<3.15"
 license = {file = "LICENSE"}

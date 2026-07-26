@@ -16,7 +16,7 @@ Bounds:
 - duration: 0 to 300 seconds
 
 Capability statements do not execute. For example, "you can reduce the volume
-to zero" is treated as an observation unless Steve clearly requests the change.
+to zero" is treated as an observation unless the user clearly requests the change.
 
 ## Quiet presence
 

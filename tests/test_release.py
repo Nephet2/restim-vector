@@ -20,9 +20,9 @@ TEXT = SOURCE.read_text(encoding="utf-8")
 
 
 def test_release_identity_is_centralised():
-    assert VERSION == "0.1.0rc1+rc1d"
-    assert DISPLAY_VERSION == "0.1.0 RC1d"
-    assert "0.1.0 RC1d" in CONTROL_PANEL_HTML
+    assert VERSION == "0.1.0rc1+18c1"
+    assert DISPLAY_VERSION == "0.1.0 RC1x · Step 17A7D.2 + Unified Clock + Core Mapping Lab + Howl Funscript Playback Step 18A4 + Step 18A7C.1 HWL Stop and Responsive Controls + Step 18A8 Curated Challenge Sessions + Step 18A9 Persona Profiles + Step 18A10 Howl Transformation Library + Step 18A13 Howl Scene Conductor and Commissioning Log + Step 18A13.3 Authoritative Clock Alignment on Source Load + Step 18A14 Unified Performance Conductor + Step 18B1.3 Progressive Disclosure and Source Workspace + Step 18B2A Welcome and Guided Quick Start + Step 18B2B Workspace Simplification and Single-Instance Navigation + Step 18C1 Gwendolyn–Howl Capability Contract"
+    assert "0.1.0 RC1x" in CONTROL_PANEL_HTML
     assert "Milestone" not in CONTROL_PANEL_HTML
 
 
@@ -175,7 +175,7 @@ def test_package_version_matches_app():
 
 def test_package_version_is_pep440_valid():
     from packaging.version import Version
-    Version("0.1.0rc1+rc1d")
+    Version("0.1.0rc1+rc1t")
 
 
 def test_install_script_checks_pip_failures():
